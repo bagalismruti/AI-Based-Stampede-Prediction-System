@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stampede AI Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+
+    <!-- 📈 Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1 class="main-title">🚨 Stampede Monitoring Dashboard</h1>
+
+<!-- 🔥 GRID CONTAINER -->
+<div class="container">
+
+    <!-- 🔹 INPUT SECTION -->
+    <div class="card">
+        <h3>Select Input Mode</h3>
+
+        <select id="mode" onchange="toggleInput()">
+            <option value="webcam">📷 Webcam</option>
+            <option value="video">🎥 Upload Video</option>
+        </select>
+
+        <br><br>
+
+        <!-- 🔹 VIDEO INPUT -->
+        <div id="fileSection">
+            <input type="file" id="videoFile" accept="video/*" />
+            <p style="font-size:12px; opacity:0.6;">
+                Supported: MP4 recommended
+            </p>
+        </div>
+
+        <br>
+
+        <!-- 🔹 CONTROLS -->
+        <button onclick="startSystem()">▶️ Start Monitoring</button>
+        <button onclick="stopSystem()" style="background-color:#da3633;">⛔ Stop</button>
+
+        <!-- 🔹 STATUS -->
+        <p id="status" style="margin-top:10px; color:lightgreen;">
+            ● System Idle
+        </p>
+    </div>
+
+    <!-- 🔹 VIDEO DISPLAY -->
+    <div class="card">
+        <h3>Live Monitoring</h3>
+
+        <img id="video" />
+
+        <p style="font-size:12px; opacity:0.7;">
+            (AI detection with heatmap & crowd tracking)
+        </p>
+    </div>
+
+    <!-- 🔹 DASHBOARD -->
+    <div class="card">
+        <p>👥 People: <span id="people">0</span></p>
+        <p>📏 Area Detected: <span id="area">-</span></p>
+        <p>⚠️ Risk: <span id="risk">SAFE</span></p>
+        <p>🚪 Entry Gate: <span id="entry">OPEN</span></p>
+        <p>🚪 Exit Gate: <span id="exit">OPEN</span></p>
+    </div>
+
+    <!-- 📈 CROWD GRAPH -->
+    <div class="card">
+        <h3>📈 Crowd Trend (Real-Time)</h3>
+        <canvas id="crowdChart"></canvas>
+    </div>
+
+    <!-- 🔹 ALERT (FULL WIDTH) -->
+    <div id="alertBox" class="full-width"></div>
+
+</div>
+
+<!-- 🔊 SOUND -->
+<audio id="alertSound" src="/static/sounds/warning.mp3"></audio>
+
+<script src="/frontend/app.js"></script>
+
+<script>
+function toggleInput() {
+    const mode = document.getElementById("mode").value;
+    const fileSection = document.getElementById("fileSection");
+
+    if (mode === "webcam") {
+        fileSection.style.display = "none";
+    } else {
+        fileSection.style.display = "block";
+    }
+}
+
+document.getElementById("mode").addEventListener("change", () => {
+    document.getElementById("videoFile").value = "";
+});
+
+window.onload = toggleInput;
+</script>
+
+</body>
+</html>
